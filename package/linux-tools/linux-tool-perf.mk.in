@@ -98,7 +98,14 @@ PERF_MAKE_FLAGS += NO_LIBELF=1 NO_DWARF=1
 endif
 
 ifeq ($(BR2_PACKAGE_BINUTILS),y)
+ifeq ($(BR2_PACKAGE_LINUX_TOOLS_PERF_NONDISTRO),y)
 PERF_DEPENDENCIES += binutils
+# Explicitely enable for Linux >= v6.4
+PERF_MAKE_FLAGS += BUILD_NONDISTRO=1
+else
+# Explicitely disable for Linux < v6.4
+PERF_MAKE_FLAGS += NO_DEMANGLE=1 NO_LIBBFD=1
+endif
 else
 PERF_MAKE_FLAGS += NO_DEMANGLE=1
 endif
