@@ -6,7 +6,7 @@
 
 LINUX_TOOLS += perf
 
-PERF_DEPENDENCIES = host-flex host-bison
+PERF_DEPENDENCIES = host-flex host-bison host-pkgconf
 
 ifeq ($(BR2_PACKAGE_LINUX_TOOLS_PERF_NEEDS_HOST_PYTHON3),y)
 PERF_DEPENDENCIES += host-python3
@@ -23,12 +23,13 @@ PERF_MAKE_FLAGS = \
 	JOBS=$(PARALLEL_JOBS) \
 	ARCH=$(PERF_ARCH) \
 	DESTDIR=$(TARGET_DIR) \
+	PKG_CONFIG=$(PKG_CONFIG_HOST_BINARY) \
+	PKG_CONFIG_PATH=$(STAGING_DIR)/usr/lib/pkgconfig \
 	prefix=/usr \
 	NO_GTK2=1 \
 	NO_LIBPERL=1 \
 	NO_LIBPYTHON=1 \
 	NO_LIBBIONIC=1 \
-	NO_LIBTRACEEVENT=1 \
 	NO_SHELLCHECK=1
 
 # We need to pass an argument to ld for setting the emulation when
@@ -126,6 +127,12 @@ PERF_DEPENDENCIES += opencsd
 PERF_MAKE_FLAGS += CORESIGHT=1
 # There is no "else CORESIGHT=0" case, because "perf" Makefile uses
 # bare "ifdef CORESIGHT" constructs.
+endif
+
+ifeq ($(BR2_PACKAGE_LIBTRACEEVENT),y)
+PERF_DEPENDENCIES += libtraceevent
+else
+PERF_MAKE_FLAGS += NO_LIBTRACEEVENT=1
 endif
 
 # We really do not want to build the perf documentation, because it
