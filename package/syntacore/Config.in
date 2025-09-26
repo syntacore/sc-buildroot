@@ -1,0 +1,3 @@
+source package/syntacore/lmbench-bundle/Config.in
+source package/syntacore/sc-philosophers/Config.in
+source package/syntacore/unixbench/Config.in

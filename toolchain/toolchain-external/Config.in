@@ -32,6 +32,9 @@ source "toolchain/toolchain-external/toolchain-external-codesourcery-mips/Config
 # Bootlin toolchains, available for virtually all architectures
 source "toolchain/toolchain-external/toolchain-external-bootlin/Config.in"
 
+# Syntacore SC-DT RISC-V toolchains
+source "toolchain/toolchain-external/toolchain-external-syntacore/Config.in"
+
 # Kept last, so it remains the non-default choice, unless there isn't
 # any available toolchain profile for the currently selected
 # architecture, but before toolchains from br2-external trees.
@@ -128,6 +131,9 @@ source "toolchain/toolchain-external/toolchain-external-codesourcery-mips/Config
 
 # Bootlin toolchains
 source "toolchain/toolchain-external/toolchain-external-bootlin/Config.in.options"
+
+# Syntacore SC-DT RISC-V toolchains
+source "toolchain/toolchain-external/toolchain-external-syntacore/Config.in.options"
 
 # Custom toolchains
 source "toolchain/toolchain-external/toolchain-external-custom/Config.in.options"

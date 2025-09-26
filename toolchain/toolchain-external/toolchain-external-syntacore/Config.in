@@ -1,0 +1,11 @@
+config BR2_TOOLCHAIN_EXTERNAL_SYNTACORE
+	bool "Syntacore SC-DT RISC-V toolchains"
+	depends on BR2_riscv
+	depends on BR2_HOSTARCH = "x86_64"
+	help
+	  Syntacore Development Toolkit (SC-DT) for RISC-V is designed
+	  to create applications for SCR cores. SC-DT includes the latest
+	  releases and a full set of pre-built, pre-configured and optimized
+	  tools and software available out-of-the-box.
+
+	  https://syntacore.com/tools/development-tools

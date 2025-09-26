@@ -1,0 +1,36 @@
+################################################################################
+#
+# sc-bootloader
+#
+################################################################################
+
+SC_BOOTLOADER_VERSION = fc7c70a3ab18b8c8f43428ff453d6f723b31f0e1
+SC_BOOTLOADER_SITE = https://github.com/syntacore/sc-bl.git
+SC_BOOTLOADER_SITE = $(call github,syntacore,sc-bl,$(SC_BOOTLOADER_VERSION))
+
+SC_BOOTLOADER_LICENSE_FILES = LICENSE
+SC_BOOTLOADER_LICENSE = BSD-3-Clause
+SC_BOOTLOADER_INSTALL_IMAGES = YES
+SC_BOOTLOADER_INSTALL_TARGET = NO
+
+SC_BOOTLOADER_DEPENDENCIES = host-dtc
+
+SC_BOOTLOADER_PLATFORM = $(call qstrip,$(BR2_TARGET_SC_BOOTLOADER_PLATFORM))
+
+SC_BOOTLOADER_CONF_ENV = \
+	SC_GCC_PATH=$(TOOLCHAIN_EXTERNAL_INSTALL_DIR)/riscv-gcc \
+	SC_HAL_PATH=$(TOOLCHAIN_EXTERNAL_INSTALL_DIR)/workspace/scr-hal
+
+SC_BOOTLOADER_CONF_OPTS = \
+	-DCMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_EXTERNAL_INSTALL_DIR)/workspace/cmake-toolchains/riscv64-elf-gcc.cmake \
+	-DPLATFORM=$(SC_BOOTLOADER_PLATFORM) \
+	-DPLF_MASTER_HART=$(BR2_TARGET_SC_BOOTLOADER_MASTER_HART) \
+	-DSCBL_NO_AUTOSTART=$(if $(BR2_TARGET_SC_BOOTLOADER_AUTOSTART),OFF,ON)
+
+define SC_BOOTLOADER_INSTALL_IMAGES_CMDS
+	$(INSTALL) -d -m 755 $(BINARIES_DIR)/$(SC_BOOTLOADER_PLATFORM)/
+	$(INSTALL) -D -m 644 $(@D)/fsbl.bin $(BINARIES_DIR)/$(SC_BOOTLOADER_PLATFORM)/fsbl.bin
+	$(INSTALL) -D -m 644 $(@D)/fsbl.elf $(BINARIES_DIR)/$(SC_BOOTLOADER_PLATFORM)/fsbl.elf
+endef
+
+$(eval $(cmake-package))

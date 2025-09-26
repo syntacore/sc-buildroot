@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SC_PHILOSOPHERS
+	bool "sc-philosophers"
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  Simple c++11 demo of "Dining philosophers problem".
+
+comment "sc-philosophers needs a toolchain w/ C++"
+	depends on !BR2_INSTALL_LIBSTDCPP

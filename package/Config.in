@@ -2965,4 +2965,8 @@ menu "Text editors and viewers"
 	source "package/vim/Config.in"
 endmenu
 
+menu "Syntacore software and tools"
+	source "package/syntacore/Config.in"
+endmenu
+
 endmenu
