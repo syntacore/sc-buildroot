@@ -1,0 +1,33 @@
+menuconfig BR2_TARGET_SC_MINIBOOT
+	bool "sc-miniboot"
+	depends on BR2_riscv
+	depends on BR2_TOOLCHAIN_EXTERNAL_SYNTACORE
+	help
+	  Syntacore minimal first stage bootloader for SCR platforms.
+
+if BR2_TARGET_SC_MINIBOOT
+
+config BR2_TARGET_SC_MINIBOOT_PLATFORM
+	string "Miniboot platform name"
+	help
+	  The name of the hardware platform for which Miniboot should be built.
+
+config BR2_TARGET_SC_MINIBOOT_MASTER_HART
+	int "Master hart configuration"
+	default 0
+	help
+	  Miniboot allows booting not only from the hart with zero hart ID,
+	  but from any hart available on the system. By default, zero
+	  hart ID is selected as the boot hart.
+
+config BR2_TARGET_SC_MINIBOOT_AUTOSTART
+	bool "Miniboot autostart"
+	default n
+	help
+	  Miniboot autostart is disabled by default.
+	  Enable autostart if needed.
+
+endif
+
+comment "sc-miniboot needs a Syntacore external toolchain"
+	depends on !BR2_TOOLCHAIN_EXTERNAL_SYNTACORE
