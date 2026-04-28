@@ -5,7 +5,6 @@
 ################################################################################
 
 SC_BOOTLOADER_VERSION = fc7c70a3ab18b8c8f43428ff453d6f723b31f0e1
-SC_BOOTLOADER_SITE = https://github.com/syntacore/sc-bl.git
 SC_BOOTLOADER_SITE = $(call github,syntacore,sc-bl,$(SC_BOOTLOADER_VERSION))
 
 SC_BOOTLOADER_LICENSE_FILES = LICENSE
