@@ -56,12 +56,15 @@ This section provides basic commands required to start building images.
 
 Current list of custom build configurations supported by Syntacore fork:
 
-| Configuration                      | Arch | Toolchain                                              | Additional software                            | Comments                           |
-|------------------------------------|:----:|:-------------------------------------------------------|:----------------------------------------------:|:----------------------------------:|
-| scr_rv64_scdt_defconfig            | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | perf and basic test tools                      |                                    |
-| scr_r32v_scdt_defconfig            | RV32 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | perf and basic test tools                      |                                    |
-| scr_rv64_bootlin_defconfig         | RV64 | Bootlin stable RISC-V toolchain                        | basic test tools                               |                                    |
-| scr_rv32_bootlin_defconfig         | RV32 | Bootlin stable RISC-V toolchain                        | basic test tools                               |                                    |
+| Configuration                      | Arch | Toolchain                                              | Bootflow                          | Additional software             | Comments                           |
+|------------------------------------|:----:|:-------------------------------------------------------|:---------------------------------:|:-------------------------------:|:----------------------------------:|
+| scr_rv32_l2_scbl_defconfig         | RV32 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | SCBL/U-Boot/Linux                 | perf and basic test tools       |                                    |
+| scr_rv64_l2_scbl_defconfig         | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | SCBL/U-Boot/Linux                 | perf and basic test tools       |                                    |
+| scr_rv32_l2_miniboot_defconfig     | RV32 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv64_l2_miniboot_defconfig     | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv64_l3_miniboot_defconfig     | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv32_bootlin_defconfig         | RV32 | Bootlin stable RISC-V toolchain                        | U-Boot/Linux (incomplete)         | basic test tools                |                                    |
+| scr_rv64_bootlin_defconfig         | RV64 | Bootlin stable RISC-V toolchain                        | U-Boot/Linux (incomplete)         | basic test tools                |                                    |
 
 Notes
 * Current Linux kernel is LTS v6.12.x with patches required to support Syntacore SCRx cores, see  [syntacore/linux](https://github.com/syntacore/linux) repository
