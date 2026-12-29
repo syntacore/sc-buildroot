@@ -12,6 +12,23 @@ config BR2_TOOLCHAIN_EXTERNAL_REL_BIN_PATH
 choice
 	prompt "Syntacore SC-DT releases"
 
+config BR2_TOOLCHAIN_EXTERNAL_SYNTACORE_2026_07
+	bool "SC-DT 2026.07"
+	depends on BR2_riscv
+	depends on BR2_HOSTARCH = "x86_64"
+	select BR2_TOOLCHAIN_EXTERNAL_GLIBC
+	select BR2_TOOLCHAIN_GCC_AT_LEAST_15
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_6
+	select BR2_TOOLCHAIN_HAS_FORTRAN
+	select BR2_TOOLCHAIN_HAS_OPENMP
+	select BR2_TOOLCHAIN_HAS_SSP
+	select BR2_INSTALL_LIBSTDCPP
+	select BR2_ROOTFS_MERGED_USR
+	help
+	  Toolchain from the SC-DT 2026.07 release
+
+	  https://syntacore.com/tools/development-tools
+
 config BR2_TOOLCHAIN_EXTERNAL_SYNTACORE_2025_12
 	bool "SC-DT 2025.12"
 	depends on BR2_riscv
