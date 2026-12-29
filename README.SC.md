@@ -28,7 +28,7 @@ This section provides basic commands required to start building images.
 
 3. Select custom Syntacore build configuration
    ```bash
-   $ make scr_rv64_scdt_defconfig
+   $ make scr_rv64_scr7_l2_defconfig
    ```
 
 4. Setup path to locally installed SC-DT toolchain
@@ -58,11 +58,10 @@ Current list of custom build configurations supported by Syntacore fork:
 
 | Configuration                      | Arch | Toolchain                                              | Bootflow                          | Additional software             | Comments                           |
 |------------------------------------|:----:|:-------------------------------------------------------|:---------------------------------:|:-------------------------------:|:----------------------------------:|
-| scr_rv32_l2_scbl_defconfig         | RV32 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | SCBL/U-Boot/Linux                 | perf and basic test tools       |                                    |
-| scr_rv64_l2_scbl_defconfig         | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | SCBL/U-Boot/Linux                 | perf and basic test tools       |                                    |
-| scr_rv32_l2_miniboot_defconfig     | RV32 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
-| scr_rv64_l2_miniboot_defconfig     | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
-| scr_rv64_l3_miniboot_defconfig     | RV64 | Syntacore sc-devtoolkit 2025.12 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv32_scr5_l2_defconfig         | RV32 | Syntacore sc-devtoolkit 2026.07 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv64_scr5_l2_defconfig         | RV64 | Syntacore sc-devtoolkit 2026.07 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv64_scr7_l2_defconfig         | RV64 | Syntacore sc-devtoolkit 2026.07 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
+| scr_rv64_scr7_l3_defconfig         | RV64 | Syntacore sc-devtoolkit 2026.07 preinstalled toolchain | Miniboot/DTB/OpenSBI/U-Boot/Linux | perf and basic test tools       |                                    |
 | scr_rv32_bootlin_defconfig         | RV32 | Bootlin stable RISC-V toolchain                        | U-Boot/Linux (incomplete)         | basic test tools                |                                    |
 | scr_rv64_bootlin_defconfig         | RV64 | Bootlin stable RISC-V toolchain                        | U-Boot/Linux (incomplete)         | basic test tools                |                                    |
 
