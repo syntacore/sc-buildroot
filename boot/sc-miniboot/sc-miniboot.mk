@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-SC_MINIBOOT_VERSION = 4cda778ba3c86e1558d281edec1e6a060e7a1941
+SC_MINIBOOT_VERSION = 37b7595845b34320cfb853743bc829afa0ba3f73
 SC_MINIBOOT_SITE = $(call github,syntacore,miniboot,$(SC_MINIBOOT_VERSION))
 
 SC_MINIBOOT_LICENSE_FILES = LICENSE
