@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-UNIXBENCH_VERSION = e477bc034137f994f2bbaba52952ca6e1de53856
+UNIXBENCH_VERSION = 357c27188a54d3963bc4372dc7bf5c545e89e0fd
 UNIXBENCH_SITE = $(call github,kdlucas,byte-unixbench,$(UNIXBENCH_VERSION))
 UNIXBENCH_LICENSE = GPL-2.0
 UNIXBENCH_LICENSE_FILES = LICENSE.txt
